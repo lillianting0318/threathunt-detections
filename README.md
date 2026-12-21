@@ -15,6 +15,7 @@ rules/*.yml  ->  lint  ->  test against fixtures  ->  convert to SPL  ->  Splunk
 | Scheduled task from a user writable path or remote mshta | T1053.005, T1218.005 | Sysmon 1 | medium |
 | Office application starting a shell or script host | T1566.001, T1204.002 | Sysmon 1 | high |
 | Volume shadow copy deletion | T1490 | Sysmon 1 | high |
+| File download through certutil | T1105 | Sysmon 1 | high |
 | Security event log cleared | T1070.001 | Security 1102 | high |
 | Password spraying from one source | T1110.003 | Security 4625 | high |
 | CloudTrail logging stopped or trail deleted | T1562.008 | CloudTrail | high |
@@ -57,6 +58,7 @@ The fixtures are synthetic. As a second check, the Windows rules were run over [
 | LSASS dump through comsvcs.dll | 1 |
 | Office application starting a shell | 1 |
 | Volume shadow copy deletion | 1 |
+| File download through certutil | 1 |
 | Password spraying | 0 (the set has only one 4625 event) |
 
 The first run missed a scheduled task that runs `mshta.exe` with a URL. The rule now covers it. A task that downloads a script through PowerShell is still missed and is recorded as a `known_gap`.

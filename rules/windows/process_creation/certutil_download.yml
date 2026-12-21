@@ -1,0 +1,29 @@
+title: File Download Via Certutil
+id: 317951af-885b-4c0a-84e7-29d4e258c7ab
+status: experimental
+description: Detects certutil.exe, including renamed copies, using the urlcache or verifyctl option with a URL to download a file.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Lillian Ting
+date: 2026-12-21
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\certutil.exe'
+        - OriginalFileName: 'CertUtil.exe'
+    selection_flag:
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    selection_url:
+        CommandLine|contains: 'http*://'
+    condition: all of selection_*
+falsepositives:
+    - Administrators or scripts that fetch certificates or revocation lists with certutil.
+level: high
