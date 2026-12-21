@@ -1,0 +1,51 @@
+cases:
+- name: hidden window with short flags
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\explorer.exe
+- name: full parameter name
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -ExecutionPolicy Bypass -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\explorer.exe
+- name: renamed binary caught by OriginalFileName
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Users\Public\update.exe
+    CommandLine: update.exe -NoP -W Hidden -e SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\explorer.exe
+    OriginalFileName: PowerShell.EXE
+- name: normal script run
+  expect: no_alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -NoProfile -File C:\Scripts\backup.ps1
+    ParentImage: C:\Windows\explorer.exe
+- name: encoded command without evasive options
+  expect: no_alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\explorer.exe
+- name: encoding parameter is not an encoded command
+  expect: no_alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -nop Get-Content a.txt -Encoding utf8
+    ParentImage: C:\Windows\explorer.exe
+- name: slash instead of dash
+  expect: known_gap
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe /nop /w hidden /enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\explorer.exe

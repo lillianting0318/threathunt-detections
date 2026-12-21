@@ -1,0 +1,10 @@
+cases:
+- name: log cleared
+  expect: alert
+  events:
+  - EventID: 1102
+- name: normal logon
+  expect: no_alert
+  events:
+  - EventID: 4624
+    LogonType: 3

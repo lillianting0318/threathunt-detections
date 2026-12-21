@@ -1,0 +1,27 @@
+cases:
+- name: logging stopped
+  expect: alert
+  events:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: StopLogging
+- name: trail deleted
+  expect: alert
+  events:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: DeleteTrail
+- name: call was denied
+  expect: no_alert
+  events:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: StopLogging
+    errorCode: AccessDenied
+- name: status read
+  expect: no_alert
+  events:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: GetTrailStatus
+- name: events removed with a narrower selector
+  expect: known_gap
+  events:
+  - eventSource: cloudtrail.amazonaws.com
+    eventName: PutEventSelectors

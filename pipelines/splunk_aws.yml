@@ -1,0 +1,11 @@
+name: Splunk AWS CloudTrail log source
+priority: 30
+transformations:
+    - id: aws_cloudtrail_sourcetype
+      type: add_condition
+      conditions:
+          sourcetype: aws:cloudtrail
+      rule_conditions:
+          - type: logsource
+            product: aws
+            service: cloudtrail

@@ -1,0 +1,27 @@
+title: AWS CloudTrail Logging Stopped Or Trail Deleted
+id: eae6d26d-2715-45fb-b7a8-8bb96b83d054
+status: experimental
+description: Detects a successful API call that stops or deletes a CloudTrail trail.
+references:
+    - https://attack.mitre.org/techniques/T1562/008/
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+author: Lillian Ting
+date: 2026-12-21
+tags:
+    - attack.defense-evasion
+    - attack.t1562.008
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'cloudtrail.amazonaws.com'
+        eventName:
+            - 'StopLogging'
+            - 'DeleteTrail'
+    filter_main_failed:
+        errorCode: '*'
+    condition: selection and not filter_main_failed
+falsepositives:
+    - Infrastructure as code tearing down a test account.
+level: high

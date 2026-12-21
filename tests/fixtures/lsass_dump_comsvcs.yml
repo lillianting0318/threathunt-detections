@@ -1,0 +1,29 @@
+cases:
+- name: MiniDump by name
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\rundll32.exe
+    CommandLine: rundll32.exe C:\windows\System32\comsvcs.dll, MiniDump 624 C:\temp\lsass.dmp full
+    ParentImage: C:\Windows\explorer.exe
+- name: export called by ordinal
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\rundll32.exe
+    CommandLine: rundll32.exe C:\windows\System32\comsvcs.dll,#24 624 C:\temp\a.bin full
+    ParentImage: C:\Windows\explorer.exe
+- name: ordinary rundll32 use
+  expect: no_alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\rundll32.exe
+    CommandLine: rundll32.exe shell32.dll,Control_RunDLL desk.cpl
+    ParentImage: C:\Windows\explorer.exe
+- name: DLL renamed and ordinal disguised
+  expect: known_gap
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\rundll32.exe
+    CommandLine: 'rundll32.exe C:\temp\x.dll, #-65512 624 C:\temp\a.bin full'
+    ParentImage: C:\Windows\explorer.exe

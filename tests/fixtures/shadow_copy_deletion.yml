@@ -1,0 +1,29 @@
+cases:
+- name: vssadmin deletes all
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin.exe Delete Shadows /All /Quiet
+    ParentImage: C:\Windows\explorer.exe
+- name: wmic deletes all
+  expect: alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: wmic shadowcopy delete
+    ParentImage: C:\Windows\explorer.exe
+- name: list only
+  expect: no_alert
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin list shadows
+    ParentImage: C:\Windows\explorer.exe
+- name: PowerShell with WMI
+  expect: known_gap
+  events:
+  - EventID: 1
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell Get-WmiObject Win32_Shadowcopy | ForEach-Object {$_.Delete();}
+    ParentImage: C:\Windows\explorer.exe

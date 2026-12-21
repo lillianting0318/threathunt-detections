@@ -1,0 +1,21 @@
+title: Windows Security Event Log Cleared
+id: de848af4-d815-48d9-bfa0-ed9785606c7f
+status: experimental
+description: Detects event 1102, written when the Security audit log is cleared.
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+author: Lillian Ting
+date: 2026-12-21
+tags:
+    - attack.defense-evasion
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Administrators clearing logs on lab machines or during imaging.
+level: high

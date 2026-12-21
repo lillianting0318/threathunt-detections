@@ -1,0 +1,41 @@
+title: Scheduled Task Running From A User Writable Path Or Through Remote Mshta
+id: f49796f8-c847-4af2-aeda-2e0af88c52e2
+status: experimental
+description: Detects schtasks.exe creating a task that points at a directory standard users can write to, or that runs mshta with a URL.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://attack.mitre.org/techniques/T1218/005/
+author: Lillian Ting
+date: 2026-12-21
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+    - attack.defense-evasion
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\schtasks.exe'
+        - OriginalFileName: 'schtasks.exe'
+    selection_create:
+        CommandLine|contains: '/create'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Users\Public\'
+            - '\Windows\Temp\'
+            - '%TEMP%'
+            - '%APPDATA%'
+    selection_mshta_url:
+        CommandLine|contains|all:
+            - 'mshta'
+            - '://'
+    filter_main_onedrive:
+        CommandLine|contains: '\AppData\Local\Microsoft\OneDrive\OneDriveStandaloneUpdater.exe'
+    condition: selection_img and selection_create and (selection_mshta_url or (selection_path and not 1 of filter_main_*))
+falsepositives:
+    - Per-user software updaters installed under AppData.
+level: medium

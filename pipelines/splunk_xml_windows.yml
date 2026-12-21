@@ -1,0 +1,9 @@
+# The rules use XML field names (LogonType, IpAddress, TargetUserName).
+# The Splunk Add-on for Windows writes those events to XmlWinEventLog sources.
+name: Splunk XML Windows event sources
+priority: 90
+postprocessing:
+    - id: xml_source
+      type: replace
+      pattern: 'source="WinEventLog:'
+      replacement: 'source="XmlWinEventLog:'

@@ -1,0 +1,39 @@
+title: Office Application Spawning A Shell Or Script Host
+id: 75f2b58a-1f5e-4649-9c1a-e615d288a696
+status: experimental
+description: Detects Word, Excel, PowerPoint or Outlook starting a command shell, script host or commonly abused system binary.
+references:
+    - https://attack.mitre.org/techniques/T1566/001/
+    - https://attack.mitre.org/techniques/T1204/002/
+author: Lillian Ting
+date: 2026-12-21
+tags:
+    - attack.initial-access
+    - attack.execution
+    - attack.t1566.001
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\regsvr32.exe'
+            - '\rundll32.exe'
+    condition: all of selection_*
+falsepositives:
+    - Office add-ins and finance macros that call scripts.
+    - Printer drivers started from Office through rundll32.
+level: high
