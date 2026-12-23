@@ -81,6 +81,6 @@ Rules with status `experimental` ship disabled. Changing the status to `test` or
 
 ## Limits
 
-- The generated SPL has not been run on a live Splunk instance yet. The tests check rule logic through SQLite, not Splunk itself.
+- CI checks rule logic through SQLite, not Splunk. All 9 searches were run by hand on Splunk Enterprise 10.9.0.3 against the fixture events and matched ([steps and results](docs/splunk-check/README.md)). The built app and its schedules have not been installed or tested.
 - Password spraying uses fixed 10 minute buckets in Splunk (`bin span=10m`) but a sliding window in the tests. A spray split across two buckets can pass the tests and still be missed in Splunk.
 - There is no baseline from a production environment, so thresholds and filters are starting points.
